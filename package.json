@@ -1,0 +1,12 @@
+{
+  "name": "cad-ai",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "web": "pnpm --filter @cad-ai/web dev",
+    "api": "pnpm --filter @cad-ai/api dev",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test"
+  }
+}
