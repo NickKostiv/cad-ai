@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "exports": {
+    ".": "./src/index.ts",
     "./app": "./src/app.ts",
     "./demo-assistant": "./src/demoAssistant.ts"
   },

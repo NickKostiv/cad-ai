@@ -19,6 +19,7 @@ First MVP version: chat → form → confirmed build → 3D preview → demo DXF
 - TypeScript stays on 6.0 because `eslint-config-next` 16 does not accept 7.
 - "Open a DXF file" shows the outline, holes and fold lines of a flat drawing. It is parsed in the browser by `packages/parts/src/drawing.ts`. Fold lines are recognised only by a layer name with bend, fold or etch. Splines, ellipses, blocks and old-style polylines are not drawn, and the UI says so. There is no 3D from a DXF, because the file has no bend angles.
 - The public site is a static export on Firebase Hosting (free Spark plan). There, a web worker runs the API code in the browser with keyword matching (`apps/web/src/lib/api.worker.ts`). Claude needs a server, so it works only with `apps/api` running.
+- The Vercel site (root directory `apps/web`) serves the API under `/api` and asks for a password (`SITE_PASSWORD`, user `cad-ai`). Files ending in `.server.ts` exist only in that build. Claude turns on there once `ANTHROPIC_API_KEY` is set in Vercel and the site is redeployed.
 
 ## Decided
 

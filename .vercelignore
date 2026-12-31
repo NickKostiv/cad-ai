@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.firebase
+.vercel
+.claude
+.env*
+*.dxf
+*.step
+*.log

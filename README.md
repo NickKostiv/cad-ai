@@ -21,6 +21,8 @@ pnpm --filter @cad-ai/web build
 npx firebase-tools@latest deploy --only hosting
 ```
 
+The Vercel site (root directory `apps/web`) also serves the API under `/api` and asks for a password: user `cad-ai`, password from `SITE_PASSWORD`. To turn Claude on there, set `ANTHROPIC_API_KEY` in Vercel and redeploy.
+
 ## Agents
 
 ```sh
