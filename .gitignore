@@ -5,6 +5,8 @@ node_modules/
 .DS_Store
 *.log
 .next/
+out/
+.firebase/
 dist/
 generated/
 .claude/settings.local.json

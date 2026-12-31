@@ -1,7 +1,12 @@
 import type { AssistantMode, BuildResult, ChatEvents, MaterialId, PartProposal, Rejection } from "@cad-ai/parts";
+import { fetchInBrowser } from "./browser-api";
 import { readSse } from "./sse";
 
-const baseUrl = process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? "/api" : "http://localhost:3101");
+const apiUrl =
+  process.env.NEXT_PUBLIC_API_URL || (process.env.NODE_ENV === "production" ? null : "http://localhost:3101");
+
+const send = (path: string, init: RequestInit) =>
+  apiUrl === null ? fetchInBrowser(path, init) : fetch(`${apiUrl}${path}`, init);
 
 export type PartRequest = { templateId: string; material: MaterialId; params: Record<string, number> };
 export type ChatMessage = { role: "user" | "assistant"; content: string };
@@ -16,7 +21,7 @@ export class RejectedError extends Error {
 async function post(path: string, body: unknown, signal?: AbortSignal) {
   let response: Response;
   try {
-    response = await fetch(`${baseUrl}${path}`, {
+    response = await send(path, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
@@ -24,7 +29,11 @@ async function post(path: string, body: unknown, signal?: AbortSignal) {
     });
   } catch (error) {
     if (signal?.aborted) throw error;
-    throw new Error("Can't reach the server. Check that the API is running, then try again.");
+    throw new Error(
+      apiUrl === null
+        ? "The part builder did not load. Check your connection, then try again."
+        : "Can't reach the server. Check that the API is running, then try again.",
+    );
   }
   if (!response.ok) {
     const rejection: Partial<Rejection> = await response.json().catch(() => ({}));
@@ -34,7 +43,7 @@ async function post(path: string, body: unknown, signal?: AbortSignal) {
 }
 
 export async function fetchAssistantMode(signal: AbortSignal): Promise<AssistantMode> {
-  const response = await fetch(`${baseUrl}/assistant`, { signal });
+  const response = await send("/assistant", { signal });
   const { mode }: { mode: AssistantMode } = await response.json();
   return mode;
 }

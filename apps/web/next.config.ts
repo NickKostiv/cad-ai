@@ -1,13 +1,10 @@
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
-const root = fileURLToPath(new URL("../..", import.meta.url));
-
 const config: NextConfig = {
+  output: "export",
   transpilePackages: ["@cad-ai/api", "@cad-ai/parts"],
-  serverExternalPackages: ["replicad", "replicad-opencascadejs"],
-  outputFileTracingRoot: root,
-  turbopack: { root },
+  turbopack: { root: fileURLToPath(new URL("../..", import.meta.url)) },
 };
 
 export default config;

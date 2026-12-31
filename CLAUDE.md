@@ -18,7 +18,7 @@ First MVP version: chat → form → confirmed build → 3D preview → demo DXF
 - CAD library: `replicad` (MIT) on `replicad-opencascadejs` (LGPL-2.1-only), running in Node. No Python service is needed for the current templates. DXF is written by our own code in `packages/parts/src/dxf.ts`.
 - TypeScript stays on 6.0 because `eslint-config-next` 16 does not accept 7.
 - "Open a DXF file" shows the outline, holes and fold lines of a flat drawing. It is parsed in the browser by `packages/parts/src/drawing.ts`. Fold lines are recognised only by a layer name with bend, fold or etch. Splines, ellipses, blocks and old-style polylines are not drawn, and the UI says so. There is no 3D from a DXF, because the file has no bend angles.
-- In production the web app serves the API itself under `/api` (`apps/web/src/app/api/[...path]/route.ts`), so one Vercel project with root directory `apps/web` is enough. Set no `ANTHROPIC_API_KEY` there until the chat has a rate limit: anyone with the link could spend on it.
+- The public site is a static export on Firebase Hosting (free Spark plan). There, a web worker runs the API code in the browser with keyword matching (`apps/web/src/lib/api.worker.ts`). Claude needs a server, so it works only with `apps/api` running.
 
 ## Decided
 

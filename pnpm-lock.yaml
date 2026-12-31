@@ -53,9 +53,6 @@ importers:
       '@react-three/fiber':
         specifier: ^9.8.2
         version: 9.8.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.188.0)
-      hono:
-        specifier: ^5.0.7
-        version: 5.0.7
       next:
         specifier: ^16.5.3
         version: 16.5.3(@babel/core@7.29.21)(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -65,12 +62,6 @@ importers:
       react-dom:
         specifier: ^19.3.1
         version: 19.3.1(react@19.3.1)
-      replicad:
-        specifier: ^1.2.2
-        version: 1.2.2
-      replicad-opencascadejs:
-        specifier: ^1.2.1
-        version: 1.2.1
       three:
         specifier: ^0.188.0
         version: 0.188.0

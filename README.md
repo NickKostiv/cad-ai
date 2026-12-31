@@ -12,6 +12,17 @@ pnpm web    # http://localhost:3100, in a second terminal
 
 To use Claude in the chat, copy `apps/api/.env.example` to `apps/api/.env`, add `ANTHROPIC_API_KEY` and restart the API. Without a key the chat uses simple keyword matching.
 
+## Deploy
+
+The public site is a static export on Firebase Hosting.
+
+```sh
+pnpm --filter @cad-ai/web build
+npx firebase-tools@latest deploy --only hosting
+```
+
+## Agents
+
 ```sh
 claude    # opens as the orchestrator agent, see .claude/settings.json
 ```
